@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rulefile-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-rulefile-check-hero-zh-light.webp" width="100%" alt="dsh-rulefile-check 横幅：规则库自检——把规则库拆成库头与一行行规则逐栏核对，只列哪一条、哪一栏、差什么，绝不改原件；右侧是七条规则（RF-001…RF-007）的核对台账与一条真实差异样例">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-zh-light.webp" width="100%" alt="dsh-rulefile-check 横幅：规则库自检——把规则库拆成库头与一行行规则逐栏核对，只列哪一条、哪一栏、差什么，绝不改原件；右侧是七条规则（RF-001…RF-007）的核对台账与一条真实差异样例">
 </picture>
 
 # dsh-rulefile-check
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-rulefile-check
 
 ## 它是什么
 
-![dsh-rulefile-check 真实终端运行](docs/assets/dsh-rulefile-check-demo.gif)
+![dsh-rulefile-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -49,8 +49,8 @@ dsh plugin --profile <name> add dsh-rulefile-check
 它不下合规结论、不认定责任、不替代审核人，也绝不修改原件。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rulefile-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-rulefile-check-flow-v5-light.svg" width="100%" alt="dsh-rulefile-check 结构图：规则库材料（JSON/YAML）与规则包（7 条，加载期按依据类型封顶）双入口 → runTableCheck 逐栏核对 RF-001…RF-007 → 报告双出口 issues（ruleId·severity·locator·found/expected/fix·basis）与 skipped（规则+原因）；只列差异、不下结论、不改原件">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-flow-v5-light.svg" width="100%" alt="dsh-rulefile-check 结构图：规则库材料（JSON/YAML）与规则包（7 条，加载期按依据类型封顶）双入口 → runTableCheck 逐栏核对 RF-001…RF-007 → 报告双出口 issues（ruleId·severity·locator·found/expected/fix·basis）与 skipped（规则+原因）；只列差异、不下结论、不改原件">
 </picture>
 
 ## 三步上手

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rulefile-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-rulefile-check-hero-en-light.webp" width="100%" alt="dsh-rulefile-check बैनर: नियम-फ़ाइल का स्व-निरीक्षण — हेडर और हर नियम की एक पंक्ति, हर फ़ील्ड की जाँच; दाईं ओर सात नियमों (RF-001…RF-007) का खाता और एक वास्तविक अंतर का नमूना">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-light.webp" width="100%" alt="dsh-rulefile-check बैनर: नियम-फ़ाइल का स्व-निरीक्षण — हेडर और हर नियम की एक पंक्ति, हर फ़ील्ड की जाँच; दाईं ओर सात नियमों (RF-001…RF-007) का खाता और एक वास्तविक अंतर का नमूना">
 </picture>
 
 # dsh-rulefile-check
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-rulefile-check
 यह अनुपालन का निर्णय नहीं देता, उत्तरदायित्व नहीं ठहराता, समीक्षक की जगह नहीं लेता — और मूल को कभी नहीं बदलता।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rulefile-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-rulefile-check-flow-v5-light.svg" width="100%" alt="dsh-rulefile-check की संरचना: दो प्रवेश (JSON/YAML में नियम-फ़ाइल सामग्री, और लोड के समय आधार-प्रकार से सीमित सात-नियम पैक) runTableCheck में मिलते हैं, जिसकी रिपोर्ट के दो निकास हैं — issues (ruleId · severity · locator · found/expected/fix · basis) और skipped (नियम + कारण); केवल अंतर, कोई निर्णय नहीं, मूल कभी नहीं बदलता">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-flow-v5-light.svg" width="100%" alt="dsh-rulefile-check की संरचना: दो प्रवेश (JSON/YAML में नियम-फ़ाइल सामग्री, और लोड के समय आधार-प्रकार से सीमित सात-नियम पैक) runTableCheck में मिलते हैं, जिसकी रिपोर्ट के दो निकास हैं — issues (ruleId · severity · locator · found/expected/fix · basis) और skipped (नियम + कारण); केवल अंतर, कोई निर्णय नहीं, मूल कभी नहीं बदलता">
 </picture>
 
-![dsh-rulefile-check का असली टर्मिनल रन](docs/assets/dsh-rulefile-check-demo.gif)
+![dsh-rulefile-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

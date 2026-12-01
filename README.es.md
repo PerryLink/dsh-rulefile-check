@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rulefile-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-rulefile-check-hero-en-light.webp" width="100%" alt="dsh-rulefile-check, imagen de cabecera: autocomprobación del archivo de reglas — la cabecera más una fila por regla, revisadas campo a campo; a la derecha, el registro de las siete reglas (RF-001…RF-007) con un ejemplo real de diferencia">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-light.webp" width="100%" alt="dsh-rulefile-check, imagen de cabecera: autocomprobación del archivo de reglas — la cabecera más una fila por regla, revisadas campo a campo; a la derecha, el registro de las siete reglas (RF-001…RF-007) con un ejemplo real de diferencia">
 </picture>
 
 # dsh-rulefile-check
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-rulefile-check
 No emite un veredicto de conformidad, no atribuye responsabilidad, no sustituye al revisor —y nunca modifica el original.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rulefile-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-rulefile-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-rulefile-check: dos entradas (el material del archivo de reglas en JSON/YAML y el paquete de siete reglas con su techo fijado al cargar) alimentan runTableCheck sobre RF-001…RF-007, cuyo informe tiene dos salidas — issues (ruleId · severity · locator · found/expected/fix · basis) y skipped (regla + motivo); solo diferencias, sin veredicto, el original nunca se modifica">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-rulefile-check: dos entradas (el material del archivo de reglas en JSON/YAML y el paquete de siete reglas con su techo fijado al cargar) alimentan runTableCheck sobre RF-001…RF-007, cuyo informe tiene dos salidas — issues (ruleId · severity · locator · found/expected/fix · basis) y skipped (regla + motivo); solo diferencias, sin veredicto, el original nunca se modifica">
 </picture>
 
-![dsh-rulefile-check: ejecución real de terminal](docs/assets/dsh-rulefile-check-demo.gif)
+![dsh-rulefile-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rulefile-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-rulefile-check-hero-en-light.webp" width="100%" alt="dsh-rulefile-check hero: rule-file self-check — the header plus one row per rule, checked field by field; the right side is the seven-rule (RF-001…RF-007) ledger with one real difference sample">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-light.webp" width="100%" alt="dsh-rulefile-check hero: rule-file self-check — the header plus one row per rule, checked field by field; the right side is the seven-rule (RF-001…RF-007) ledger with one real difference sample">
 </picture>
 
 # dsh-rulefile-check
@@ -45,8 +45,8 @@ dsh plugin --profile <name> add dsh-rulefile-check
 It does not pass a compliance verdict, does not assign liability, does not replace the reviewer — and never modifies the original.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rulefile-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-rulefile-check-flow-v5-light.svg" width="100%" alt="dsh-rulefile-check structure: two inlets (rule-file material in JSON/YAML, and the seven-rule pack capped at load time by basis kind) feed runTableCheck across RF-001…RF-007, whose report has two outlets — issues (ruleId · severity · locator · found/expected/fix · basis) and skipped (rule + reason); differences only, no verdict, the original is never modified">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-flow-v5-light.svg" width="100%" alt="dsh-rulefile-check structure: two inlets (rule-file material in JSON/YAML, and the seven-rule pack capped at load time by basis kind) feed runTableCheck across RF-001…RF-007, whose report has two outlets — issues (ruleId · severity · locator · found/expected/fix · basis) and skipped (rule + reason); differences only, no verdict, the original is never modified">
 </picture>
 
 ## Three-step setup
@@ -127,7 +127,7 @@ rule pack (JSON / YAML) ──parseMaterial──▶ header + rows ──runChec
 
 ### Examples
 
-![dsh-rulefile-check: real terminal run](docs/assets/dsh-rulefile-check-demo.gif)
+![dsh-rulefile-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
