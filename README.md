@@ -7,13 +7,13 @@
 
 # dsh-rulefile-check
 
-当前版本 `0.2.14`。
+当前版本 `0.2.15`。
 
 **逐条核对规则库的编号唯一性、依据字段、摘录长度、来源链接与定级上限——输出「哪一条、哪一栏、差什么」的清单。**
 
 面向规则库维护者的 DeepSeek Harness 检查插件：核对的是本插件家族自定的条款引用纪律与效力上限，只列规则库自身能机械判定的形式差异，不判合规、不认定责任、不改原件。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

@@ -7,13 +7,13 @@
 
 # dsh-rulefile-check
 
-Current version `0.2.14`.
+Current version `0.2.15`.
 
 **Check a rule pack line by line — unique rule ids, complete basis fields, real excerpt length, link-shaped sources and severity ceilings — and get back what is inconsistent, where, and what to fix.**
 
 A DeepSeek Harness checker for rule-pack maintainers: it applies this plugin family's self-imposed citation discipline and severity ceilings, lists only the formal differences a rule pack can be held to mechanically, and does not decide compliance, assign liability or modify the original.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
