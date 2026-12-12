@@ -11,7 +11,7 @@
 
 Um verificador DeepSeek Harness para mantenedores de ficheiros de regras: aplica a disciplina de citações e os tetos de severidade que esta família de plugins se impõe, enumera apenas as diferenças formais que um ficheiro de regras pode sustentar mecanicamente, e não decide conformidade, não atribui responsabilidade nem altera o original.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
