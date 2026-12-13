@@ -7,7 +7,7 @@
 
 # dsh-rulefile-check
 
-Current version `0.2.16`.
+Current version `0.2.17`.
 
 **Check a rule pack line by line — unique rule ids, complete basis fields, real excerpt length, link-shaped sources and severity ceilings — and get back what is inconsistent, where, and what to fix.**
 
@@ -127,9 +127,9 @@ rule pack (JSON / YAML) ──parseMaterial──▶ header + rows ──runChec
 
 ### Examples
 
-![dsh-rulefile-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-demo.gif)
+![dsh-rulefile-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 

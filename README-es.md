@@ -47,9 +47,9 @@ No emite un veredicto de conformidad, no atribuye responsabilidad, no sustituye 
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-rulefile-check: dos entradas (el material del archivo de reglas en JSON/YAML y el paquete de siete reglas con su techo fijado al cargar) alimentan runTableCheck sobre RF-001…RF-007, cuyo informe tiene dos salidas — issues (ruleId · severity · locator · found/expected/fix · basis) y skipped (regla + motivo); solo diferencias, sin veredicto, el original nunca se modifica">
 </picture>
 
-![dsh-rulefile-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-demo.gif)
+![dsh-rulefile-check: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 
