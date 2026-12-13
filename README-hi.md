@@ -6,7 +6,7 @@
 
 # dsh-rulefile-check
 
-वर्तमान संस्करण `0.2.18`।
+वर्तमान संस्करण `0.2.19`।
 
 **नियम-फ़ाइल की पंक्ति-दर-पंक्ति जाँच करें — नियम आईडी की अद्वितीयता, आधार-फ़ील्ड की पूर्णता, अंश की वास्तविक लंबाई, स्रोत का लिंक-रूप और गंभीरता की सीमा — और पाएँ कि क्या असंगत है, कहाँ है, और कैसे ठीक करें।**
 
@@ -85,12 +85,14 @@ dsh plugin --profile <name> add dsh-rulefile-check
    सैंपल इनपुट `samples/quickstart/input/RF-001-unsafe.json` में है और अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में। वास्तविक आउटपुट:
 
    ```text
-   $ node samples/quickstart/run.mjs
+   $ node samples/quickstart/run.mjs --check
    rulefile_check: 1 issue(s) — error 0, warn 1, info 0
    skipped: 1
+   golden samples/quickstart/expected/result.json matches
+   quickstart ok
    ```
 
-   *Observed from `samples/quickstart/run.mjs:24-26; samples/quickstart/expected/result.json`*
+   *Observed from `samples/quickstart/run.mjs:39-41; samples/quickstart/expected/result.json`*
 
 **अनइंस्टॉल**: `dsh plugin --profile <name> remove dsh-rulefile-check` (या profile patch से वह पंक्ति हटाएँ)।
 
@@ -300,7 +302,7 @@ rows:
 ## समस्या निवारण
 
 - **प्लगइन इंस्टॉल हो गया पर टूल दिखता नहीं।** जाँचें कि `main` `lib/index.mjs` पर जाता है और `pnpm run build` ने उसे बनाया है; गलत `main` लोडर को उस प्रविष्टि को चुपचाप छोड़ने पर मजबूर करता है।
-- **`dsh plugin add` असंगत बताकर मना करता है।** peer रेंज `0.1.x` और `0.2.x` कवर करती है; बाहर होने पर स्पष्ट छूट दें: `dsh plugin --profile <name> allow-version dsh-rulefile-check@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` असंगत बताकर मना करता है।** peer रेंज `0.1.x` और `0.2.x` कवर करती है; बाहर होने पर स्पष्ट छूट दें: `dsh plugin --profile <name> allow-version dsh-rulefile-check@<version> --dsh-version <runtime> --accept-risk`
 - **कोई नियम नहीं चला।** `skipped` सरणी पढ़ें — वह नियम आईडी और कारण बताती है। `RF-006` का `values` खाली रहने पर यही होता है।
 - **`RF-005` किसी फ़ाइल को पास कर देता है, फिर लोडर उसे अस्वीकार कर देता है।** यह अपेक्षित है: `RF-005` जाँचता है कि गंभीरता-फ़ील्ड मौजूद है, जबकि सीमा लोडर स्वयं लागू करता है। लोडर की त्रुटि उल्लंघनकारी नियम का नाम बताती है।
 - **`check` में `manifest-peers` विफल दिखता है।** स्टैटिक चेकर 0.2 लाइन से पहले की हार्ड-कोडेड peer रेंज से तुलना करता है। रनटाइम इंस्टॉल के समय peer अनुकूलता लागू करता है, इसलिए घोषित रेंज ही सही है; यह `dsh-plugin-dev` की ज्ञात अपस्ट्रीम समस्या है।

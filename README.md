@@ -6,7 +6,7 @@
 
 # dsh-rulefile-check
 
-当前版本 `0.2.18`。
+当前版本 `0.2.19`。
 
 **逐条核对规则库的编号唯一性、依据字段、摘录长度、来源链接与定级上限——输出「哪一条、哪一栏、差什么」的清单。**
 
@@ -85,12 +85,14 @@ dsh plugin --profile <name> add dsh-rulefile-check
    样例输入在 `samples/quickstart/input/RF-001-unsafe.json`，期望输出在 `samples/quickstart/expected/result.json`。实际输出：
 
    ```text
-   $ node samples/quickstart/run.mjs
+   $ node samples/quickstart/run.mjs --check
    rulefile_check: 1 issue(s) — error 0, warn 1, info 0
    skipped: 1
+   golden samples/quickstart/expected/result.json matches
+   quickstart ok
    ```
 
-   *Observed from `samples/quickstart/run.mjs:24-26; samples/quickstart/expected/result.json`*
+   *Observed from `samples/quickstart/run.mjs:39-41; samples/quickstart/expected/result.json`*
 
 **卸载**：`dsh plugin --profile <name> remove dsh-rulefile-check`（或从 profile patch 删掉该行）。
 
@@ -292,7 +294,7 @@ rows:
 ## 故障排查
 
 - **插件装上了但工具不出现。** 确认 `main` 指向 `lib/index.mjs` 且 `pnpm run build` 已生成该文件；`main` 写错会让加载器静默跳过该条目。
-- **`dsh plugin add` 报版本不兼容。** peer 范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-rulefile-check@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` 报版本不兼容。** peer 范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-rulefile-check@<version> --dsh-version <runtime> --accept-risk`
 - **某条规则没有执行。** 查看 `skipped` 数组，其中写明了规则 id 与原因。`RF-006` 的 `values` 为空时即如此。
 - **`RF-005` 放过一份规则库，加载器随后却拒绝了它。** 这是预期：`RF-005` 只核对定级字段是否存在，效力上限由加载器强制，它的报错会点名违规的规则。
 - **`check` 报 `manifest-peers` 失败。** 静态检查器比对的是一份早于 0.2 世代的硬编码 peer 范围；安装期的 peer 校验以运行时为准，声明的范围才是正确的。这是 `dsh-plugin-dev` 的已知上游问题。

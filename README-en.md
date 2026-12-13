@@ -6,7 +6,7 @@
 
 # dsh-rulefile-check
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Check a rule pack line by line — unique rule ids, complete basis fields, real excerpt length, link-shaped sources and severity ceilings — and get back what is inconsistent, where, and what to fix.**
 
@@ -81,12 +81,14 @@ It does not pass a compliance verdict, does not assign liability, does not repla
    The sample input is at `samples/quickstart/input/RF-001-unsafe.json` and the expected output at `samples/quickstart/expected/result.json`. Actual output:
 
    ```text
-   $ node samples/quickstart/run.mjs
+   $ node samples/quickstart/run.mjs --check
    rulefile_check: 1 issue(s) — error 0, warn 1, info 0
    skipped: 1
+   golden samples/quickstart/expected/result.json matches
+   quickstart ok
    ```
 
-   *Observed from `samples/quickstart/run.mjs:24-26; samples/quickstart/expected/result.json`*
+   *Observed from `samples/quickstart/run.mjs:39-41; samples/quickstart/expected/result.json`*
 
 **Uninstall**: `dsh plugin --profile <name> remove dsh-rulefile-check` (or remove the row from the profile patch).
 
@@ -313,7 +315,7 @@ Rule data lives in `rules/rulefile-check.yaml`, separate from the code. Every ru
 ## Troubleshooting
 
 - **The plugin installs but the tool never appears.** Check that `main` resolves to `lib/index.mjs` and that `pnpm run build` produced it; a wrong `main` makes the loader skip the entry silently.
-- **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-rulefile-check@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-rulefile-check@<version> --dsh-version <runtime> --accept-risk`
 - **A rule did not run.** Read the `skipped` array — it names the rule id and the reason. That is what happens while `RF-006`'s `values` is empty.
 - **`RF-005` passes a pack the loader then rejects.** That is expected: `RF-005` checks that a severity field is present, while the loader enforces the ceiling itself. The loader's error names the offending rule.
 - **`check` reports `manifest-peers` as failed.** The static checker compares against a hard-coded peer range that predates the 0.2 line. The runtime enforces peer compatibility at install time, so the declared range is the correct one; this is a known upstream issue in `dsh-plugin-dev`.

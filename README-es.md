@@ -6,7 +6,7 @@
 
 # dsh-rulefile-check
 
-Versión actual `0.2.18`.
+Versión actual `0.2.19`.
 
 **Comprueba línea a línea un archivo de reglas —ids únicos, campos de fundamento completos, extractos con longitud real, fuentes con forma de enlace y techos de severidad— y devuelve qué es inconsistente, dónde y cómo corregirlo.**
 
@@ -85,12 +85,14 @@ No emite un veredicto de conformidad, no atribuye responsabilidad, no sustituye 
    La entrada de ejemplo está en `samples/quickstart/input/RF-001-unsafe.json` y la salida esperada en `samples/quickstart/expected/result.json`. Salida real:
 
    ```text
-   $ node samples/quickstart/run.mjs
+   $ node samples/quickstart/run.mjs --check
    rulefile_check: 1 issue(s) — error 0, warn 1, info 0
    skipped: 1
+   golden samples/quickstart/expected/result.json matches
+   quickstart ok
    ```
 
-   *Observado en `samples/quickstart/run.mjs:24-26; samples/quickstart/expected/result.json`*
+   *Observado en `samples/quickstart/run.mjs:39-41; samples/quickstart/expected/result.json`*
 
 **Desinstalar**: `dsh plugin --profile <name> remove dsh-rulefile-check` (o elimina la fila del patch del perfil).
 
@@ -300,7 +302,7 @@ Los datos de las reglas están en `rules/rulefile-check.yaml`, separados del có
 ## Solución de problemas
 
 - **El plugin se instala pero la herramienta nunca aparece.** Comprueba que `main` resuelve a `lib/index.mjs` y que `pnpm run build` lo generó; un `main` erróneo hace que el cargador se salte la entrada en silencio.
-- **`dsh plugin add` rechaza el paquete como incompatible.** El rango de peers cubre `0.1.x` y `0.2.x`; si tu runtime queda fuera, concede una exención explícita: `dsh plugin --profile <name> allow-version dsh-rulefile-check@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` rechaza el paquete como incompatible.** El rango de peers cubre `0.1.x` y `0.2.x`; si tu runtime queda fuera, concede una exención explícita: `dsh plugin --profile <name> allow-version dsh-rulefile-check@<version> --dsh-version <runtime> --accept-risk`
 - **Una regla no se ejecutó.** Lea el arreglo `skipped`: nombra el id de la regla y el motivo. Eso es lo que ocurre mientras `values` de `RF-006` esté vacío.
 - **`RF-005` aprueba un archivo que el cargador luego rechaza.** Es lo esperado: `RF-005` comprueba que el campo de severidad exista, mientras que el cargador aplica el techo. El error del cargador nombra la regla infractora.
 - **`check` informa `manifest-peers` como fallo.** El comprobador estático compara contra un rango de peers fijado en código anterior a la línea 0.2. El runtime aplica la compatibilidad de peers al instalar, así que el rango declarado es el correcto; es un problema conocido de `dsh-plugin-dev`.
