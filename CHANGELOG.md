@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.18] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `rulefile_check` output on `samples/quickstart/input/RF-001-unsafe.json` (0 errors · 1 warning · 0 references; RF-001 ruleId "XX-001" duplicates row 1; RF-006 skipped because the rule pack configures no values). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. `package.json#files` ships the new png; README version lines synced to 0.2.18. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.17] - 2026-12-13
 
 ### Changed

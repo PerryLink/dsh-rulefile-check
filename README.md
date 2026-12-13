@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-zh-light.webp" width="100%" alt="dsh-rulefile-check 横幅：规则库自检——把规则库拆成库头与一行行规则逐栏核对，只列哪一条、哪一栏、差什么，绝不改原件；右侧是七条规则（RF-001…RF-007）的核对台账与一条真实差异样例">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png" width="100%" alt="dsh-rulefile-check 真实工具结果卡片：DeepSeek Harness Web UI 中 rulefile_check 工具调用展开后的输入参数与工具真实返回的规则库自检报告（统计：错误 0 · 提示 1 · 参考 0；RF-001：第 2 行「ruleId」的值「XX-001」与第 1 行重复；RF-006 因规则库未配置 values 而未执行）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>rulefile_check</code> 工具结果的真实渲染——输入是样例规则库文件的绝对路径，输出是工具真实返回的 Markdown 自检报告（统计：错误 0 · 提示 1 · 参考 0；RF-001：第 2 行「ruleId」的值「XX-001」与第 1 行重复；另有 1 项检查未执行：RF-006 因规则库未配置 values）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-rulefile-check
 
-当前版本 `0.2.17`。
+当前版本 `0.2.18`。
 
 **逐条核对规则库的编号唯一性、依据字段、摘录长度、来源链接与定级上限——输出「哪一条、哪一栏、差什么」的清单。**
 
@@ -319,6 +318,8 @@ pnpm run check:readmes     # 五语 README 一致性
 node ../scripts/sync-shared.mjs dsh-rulefile-check   # 从 ../_shared 刷新 src/shared
 pnpm pack
 ```
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 本插件是**数据驱动**的：`src/model.ts` 声明表结构，`src/shared/` 提供读取器与检查引擎，规则包声明每一项检查。规则包是数据不是代码：改 `rules/*.yaml` 即切换规则集，无需动 TypeScript；规则包在加载期校验，而非被信任。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行；本插件无 UI，hero 为 Pillow 绘制的 webp（zh/en × 深浅双版），结构图为手写 SVG（深浅双版，图内仅命令面 token）。
 

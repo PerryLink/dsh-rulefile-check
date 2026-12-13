@@ -12,5 +12,37 @@
     "alt": "Animated dsh-rulefile-check terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-rulefile-check real tool-result card: the rulefile_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real rule-file self-check report (totals: 0 errors · 1 warning · 0 references; RF-001: row 2's `ruleId` \"XX-001\" duplicates row 1; RF-006 was skipped because the rule pack configures no `values`)",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the rulefile_check tool result from a fixture session built with the plugin's real output on samples/quickstart/input/RF-001-unsafe.json (1 warning: RF-001 ruleId \"XX-001\" duplicates row 1; RF-006 skipped because the rule pack configures no values). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:20:28.107Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-s/toolview-rulefile-check-20261213/session.v4.jsonl",
+    "session_id": "toolview-rulefile-check-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-s/scripts/capture-real.mjs <token-url-file> toolview-rulefile-check-20261213 rulefile_check docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"rulefile_check\"]",
+      "card_state_ok": "[data-tool=\"rulefile_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"rulefile_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"rulefile_check\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"rulefile_check\" and the absolute sample path",
+      "output section is the tool's real render() text, starting with \"# dsh-rulefile-check 检查结果\"",
+      "output contains \"统计：错误 0 · 提示 1 · 参考 0\", \"## 差异明细\" and \"### warn（1 条）\"",
+      "output contains \"`RF-001` [第2行 · 字段 ruleId] 第 2 行「ruleId」的值「XX-001」与第 1 行重复\" and \"依据：「ruleId」在材料内应唯一\"",
+      "output contains the 未执行的检查 section (RF-006 skipped: the rule pack configures no values) and the disclaimer",
+      "zero page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "ce8172a68946fb236b3b79151502976755dd673e9e782c200f2eb179511ca120",
+    "image_bytes": 102414
   }
 ]

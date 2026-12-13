@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-light.webp" width="100%" alt="dsh-rulefile-check बैनर: नियम-फ़ाइल का स्व-निरीक्षण — हेडर और हर नियम की एक पंक्ति, हर फ़ील्ड की जाँच; दाईं ओर सात नियमों (RF-001…RF-007) का खाता और एक वास्तविक अंतर का नमूना">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png" width="100%" alt="dsh-rulefile-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में rulefile_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और नियम-फ़ाइल स्व-जाँच रिपोर्ट (कुल: 0 त्रुटि · 1 चेतावनी · 0 संदर्भ; RF-001: पंक्ति 2 का `ruleId` "XX-001" पंक्ति 1 की पुनरावृत्ति है; RF-006 नहीं चला क्योंकि नियम-पैक `values` कॉन्फ़िगर नहीं करता)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>rulefile_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना नियम-फ़ाइल का निरपेक्ष पाथ और आउटपुट में टूल की वास्तविक Markdown स्व-जाँच रिपोर्ट (कुल: 0 त्रुटि · 1 चेतावनी · 0 संदर्भ; RF-001: पंक्ति 2 का <code>ruleId</code> "XX-001" पंक्ति 1 की पुनरावृत्ति है; 1 और जाँच नहीं चली: RF-006 क्योंकि नियम-पैक <code>values</code> कॉन्फ़िगर नहीं करता)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-rulefile-check
+
+वर्तमान संस्करण `0.2.18`।
 
 **नियम-फ़ाइल की पंक्ति-दर-पंक्ति जाँच करें — नियम आईडी की अद्वितीयता, आधार-फ़ील्ड की पूर्णता, अंश की वास्तविक लंबाई, स्रोत का लिंक-रूप और गंभीरता की सीमा — और पाएँ कि क्या असंगत है, कहाँ है, और कैसे ठीक करें।**
 
@@ -325,6 +326,8 @@ pnpm run check:readmes     # पाँच-भाषा README संगति
 node ../scripts/sync-shared.mjs dsh-rulefile-check   # ../_shared से src/shared ताज़ा करें
 pnpm pack
 ```
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 यह प्लगइन **केवल-डेटा** है: `src/model.ts` तालिका का आकार घोषित करता है, `src/shared/` पाठक और जाँच-इंजन देता है, और नियम-पैक हर जाँच घोषित करता है। नियम-पैक डेटा है, कोड नहीं: नियम-सेट बदलने के लिए `rules/*.yaml` संपादित करें, TypeScript छुए बिना; पैक लोड के समय सत्यापित होता है, भरोसा नहीं किया जाता। README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से प्रोग्रामेटिक रूप से बनते हैं और सुरक्षित रूप से फिर चलाए जा सकते हैं; इस प्लगइन में UI नहीं है, इसलिए hero Pillow से बना webp जोड़ा है (zh/en × हल्का/गहरा) और संरचना-आरेख हाथ-लिखा SVG जोड़ा है (केवल कमांड-सतह token)।
 

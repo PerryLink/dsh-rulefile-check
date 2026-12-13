@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-light.webp" width="100%" alt="dsh-rulefile-check, imagen de cabecera: autocomprobación del archivo de reglas — la cabecera más una fila por regla, revisadas campo a campo; a la derecha, el registro de las siete reglas (RF-001…RF-007) con un ejemplo real de diferencia">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-rulefile-check: la llamada rulefile_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de autocomprobación del archivo de reglas (totales: 0 errores · 1 aviso · 0 referencias; RF-001: el `ruleId` "XX-001" de la fila 2 duplica el de la fila 1; RF-006 no se ejecutó porque el paquete de reglas no configura `values`)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>rulefile_check</code> — la ruta absoluta del archivo de reglas de muestra como entrada y el informe Markdown real de autocomprobación como salida (totales: 0 errores · 1 aviso · 0 referencias; RF-001: el <code>ruleId</code> "XX-001" de la fila 2 duplica el de la fila 1; 1 comprobación más no se ejecutó: RF-006 porque el paquete de reglas no configura <code>values</code>). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-rulefile-check
+
+Versión actual `0.2.18`.
 
 **Comprueba línea a línea un archivo de reglas —ids únicos, campos de fundamento completos, extractos con longitud real, fuentes con forma de enlace y techos de severidad— y devuelve qué es inconsistente, dónde y cómo corregirlo.**
 
@@ -325,6 +326,8 @@ pnpm run check:readmes     # consistencia de los README en cinco idiomas
 node ../scripts/sync-shared.mjs dsh-rulefile-check   # refresca src/shared desde ../_shared
 pnpm pack
 ```
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 El plugin es **solo datos**: `src/model.ts` declara la forma de la tabla, `src/shared/` aporta el lector y el motor de comprobación, y el paquete de reglas declara cada comprobación. El paquete de reglas es dato, no código: edita `rules/*.yaml` para cambiar el conjunto de reglas sin tocar TypeScript, y el paquete se valida al cargar, no se confía en él. Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) y pueden reejecutarse sin riesgo; este plugin no tiene UI, así que el hero es un par de webp dibujado con Pillow (zh/en × claro/oscuro) y el diagrama de estructura es un par SVG escrito a mano (solo tokens de la superficie de comandos).
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-hero-en-light.webp" width="100%" alt="dsh-rulefile-check hero: rule-file self-check — the header plus one row per rule, checked field by field; the right side is the seven-rule (RF-001…RF-007) ledger with one real difference sample">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rulefile-check/main/docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png" width="100%" alt="dsh-rulefile-check real tool-result card: the rulefile_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real rule-file self-check report (totals: 0 errors · 1 warning · 0 references; RF-001: row 2's `ruleId` "XX-001" duplicates row 1; RF-006 was skipped because the rule pack configures no `values`)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>rulefile_check</code> tool result — the absolute path of the sample rule-file as input and the tool's genuine Markdown self-check report as output (totals: 0 errors · 1 warning · 0 references; RF-001: row 2's <code>ruleId</code> "XX-001" duplicates row 1; 1 further check was not run: RF-006 because the rule pack configures no <code>values</code>). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-rulefile-check
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Check a rule pack line by line — unique rule ids, complete basis fields, real excerpt length, link-shaped sources and severity ceilings — and get back what is inconsistent, where, and what to fix.**
 
@@ -340,6 +339,8 @@ pnpm run check:readmes     # five-language README consistency
 node ../scripts/sync-shared.mjs dsh-rulefile-check   # refresh src/shared from ../_shared
 pnpm pack
 ```
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 The plugin is **data-only**: `src/model.ts` declares the table shape, `src/shared/` supplies the reader and the check engine, and the rule pack declares every check. The rule pack is data, not code: edit `rules/*.yaml` to switch the rule set without touching TypeScript, and the pack is validated on load rather than trusted. README assets are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) and can be re-run safely; this plugin has no UI, so the hero is a Pillow-rendered webp pair (zh/en × light/dark) and the structure diagram is a hand-written SVG pair (command-surface tokens only).
 
