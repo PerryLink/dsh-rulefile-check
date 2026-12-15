@@ -17,7 +17,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-rulefile-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-rulefile-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-rulefile-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-rulefile-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -124,7 +124,7 @@ rule pack (JSON / YAML) ──parseMaterial──▶ header + rows ──runChec
 | `RF-004` | the source is written as an http(s) link | warn | family citation discipline |
 | `RF-005` | a derived or locally configured basis carries a severity | warn | family citation discipline |
 | `RF-006` | the check kind is one the engine supports (empty list ships, off by default) | warn | engine contract |
-| `RF-007` | the pack header declares name, plugin and version | warn | pack contract |
+| `RF-007` | the pack header declares plugin and version | warn | pack contract |
 
 ### Examples
 
@@ -168,7 +168,7 @@ Output:
 | The excerpt is a one-sentence description of the clause rather than a quotation. | `RF-003` requires the excerpt to exist and to be at least eight characters long. Length is necessary, not sufficient: a twenty-character description is still not a quotation, and this rule cannot tell the difference — it does not compare the excerpt against the original clause. |
 | The source reads a bare site name instead of a link. | `RF-004` reports it, because the source field has to look like an http(s) link. It checks the form only: it does not visit the link, does not tell you whether the link works, and does not tell you whether the page really contains the clause being cited. |
 | A rule derived from a principle is filed as `error`. | `RF-005` confirms that a rule whose basis kind is `derived-from-principle` or `institutional-configuration` states a severity at all. Whether that severity actually respects the ceiling is enforced by the loader, which rejects such a pack outright with `strongest permitted severity`; this check only covers the field being present and cannot replace the loader. |
-| The pack writes a `check.kind` the engine does not know — and does it declare its `packName` and `version`? | `RF-006` reports the unknown `check.kind`, because such a rule is silently not executed. Its list of supported kinds ships empty, since which kinds exist depends on the engine version, so an unconfigured pack puts that rule in `skipped` instead of passing it; it only compares against the list you supply. `RF-007` checks the header for `packName`, `plugin` and `version` together, because without them you cannot tell which plugin a pack belongs to, or which revision, when you swap it in. Neither rule verifies that the declared values match the plugin actually in use. |
+| The pack writes a `check.kind` the engine does not know — and does it declare its `plugin` and `version`? | `RF-006` reports the unknown `check.kind`, because such a rule is silently not executed. Its list of supported kinds ships empty, since which kinds exist depends on the engine version, so an unconfigured pack puts that rule in `skipped` instead of passing it; it only compares against the list you supply. `RF-007` checks the header for `plugin` and `version` together, because without them you cannot tell which plugin a pack belongs to, or which revision, when you swap it in. Neither rule verifies that the declared values match the plugin actually in use. |
 
 ## Configuration
 
@@ -300,14 +300,14 @@ Rule data lives in `rules/rulefile-check.yaml`, separate from the code. Every ru
 > every time the engine gains a kind.
 
 - **One pack at a time.** `RF-001` compares ids within a single pack: it does not compare two packs with each other, nor look anything up in a register.
-- **Pack identity is a field check.** `RF-007` only checks that `packName`, `plugin` and `version` are present; it does not verify that the declared values match the plugin actually in use.
+- **Pack identity is a field check.** `RF-007` only checks that `plugin` and `version` are present; it does not verify that the declared values match the plugin actually in use.
 - **The static `manifest-peers` verdict is not authoritative.** That checker compares against a hard-coded peer range that predates the 0.2 line; the runtime enforces peer compatibility at install time, so the declared range is the correct one (see "Troubleshooting").
 
 ## Compatibility
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. **`engines.dsh` is declared as `>=0.2.1-0 <0.3.0`** and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. **`engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`** and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a whole directory use `ptc` |

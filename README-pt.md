@@ -17,7 +17,7 @@ Um verificador DeepSeek Harness para mantenedores de ficheiros de regras: aplica
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-rulefile-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-rulefile-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-rulefile-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-rulefile-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
@@ -128,7 +128,7 @@ ficheiro de regras (JSON / YAML) ──parseMaterial──▶ cabeçalho + linha
 | `RF-004` | a fonte está escrita como ligação http(s) | warn | disciplina de citações da família |
 | `RF-005` | um fundamento derivado ou de configuração local traz severidade | warn | disciplina de citações da família |
 | `RF-006` | o tipo de verificação é um que o motor aceita (lista vazia de origem, desligada por omissão) | warn | contrato do motor |
-| `RF-007` | o cabeçalho declara nome, plugin e versão | warn | contrato do ficheiro |
+| `RF-007` | o cabeçalho declara plugin e versão | warn | contrato do ficheiro |
 
 ### Exemplos
 
@@ -168,7 +168,7 @@ Saída:
 | O extrato é uma descrição da cláusula numa frase, não uma citação. | `RF-003` exige que o extrato exista e tenha pelo menos oito caracteres. O comprimento é necessário, não suficiente: uma descrição de vinte caracteres continua a não ser uma citação, e esta regra não distingue — não confronta o extrato com a cláusula original. |
 | A fonte é o nome de um sítio web em vez de uma ligação. | `RF-004` comunica-o, porque o campo de fonte tem de parecer uma ligação http(s). Só verifica a forma: não visita a ligação, não diz se a ligação funciona nem se a página contém realmente a cláusula citada. |
 | Uma regra derivada de um princípio está classificada como `error`. | `RF-005` confirma que uma regra cujo tipo de fundamento seja `derived-from-principle` ou `institutional-configuration` indica alguma severidade. Que essa severidade respeite de facto o teto é imposto pelo carregador, que rejeita esse ficheiro com `strongest permitted severity`; esta verificação cobre apenas a presença do campo e não pode substituir o carregador. |
-| O ficheiro escreve um `check.kind` que o motor não conhece — e declara o seu `packName` e a sua `version`? | `RF-006` comunica o `check.kind` desconhecido, porque essa regra não é executada em silêncio. A sua lista de tipos aceites vem vazia, já que os tipos existentes dependem da versão do motor, pelo que um ficheiro sem configuração deixa essa regra em `skipped` em vez de a aprovar; só compara com a lista que fornecer. `RF-007` verifica em conjunto `packName`, `plugin` e `version` no cabeçalho, porque sem eles não se sabe a que plugin pertence um ficheiro, nem que revisão, ao substituí-lo. Nenhuma das duas verifica se os valores declarados correspondem ao plugin realmente em uso. |
+| O ficheiro escreve um `check.kind` que o motor não conhece — e declara o seu `plugin` e a sua `version`? | `RF-006` comunica o `check.kind` desconhecido, porque essa regra não é executada em silêncio. A sua lista de tipos aceites vem vazia, já que os tipos existentes dependem da versão do motor, pelo que um ficheiro sem configuração deixa essa regra em `skipped` em vez de a aprovar; só compara com a lista que fornecer. `RF-007` verifica em conjunto `plugin` e `version` no cabeçalho, porque sem eles não se sabe a que plugin pertence um ficheiro, nem que revisão, ao substituí-lo. Nenhuma das duas verifica se os valores declarados correspondem ao plugin realmente em uso. |
 
 ## Configuração
 
@@ -287,14 +287,14 @@ Os dados das regras estão em `rules/rulefile-check.yaml`, separados do código.
 > Duas regras merecem nota. O piso de oito caracteres de `RF-003` é o eco no livro de registo do guarda de carregamento — mas **o comprimento é necessário, não suficiente**: uma *descrição* de vinte caracteres continua a não ser uma citação, e este plugin não distingue uma da outra. E `RF-005` só pode confirmar que o campo de severidade existe: que uma severidade respeite de facto o teto é imposto pelo carregador, que rejeita o ficheiro infrator com `strongest permitted severity`. O vocabulário de tipos de `RF-006` vem **vazio**, porque os tipos que um motor aceita dependem da versão do motor — codificar a lista desta família obrigaria a editar este plugin sempre que o motor ganhasse um tipo.
 
 - **Um ficheiro de cada vez.** `RF-001` compara ids dentro de um único ficheiro: não compara dois ficheiros entre si nem consulta qualquer registo.
-- **A identidade do ficheiro é uma verificação de campos.** `RF-007` só verifica que `packName`, `plugin` e `version` estão presentes; não confirma que os valores declarados correspondam ao plugin realmente em uso.
+- **A identidade do ficheiro é uma verificação de campos.** `RF-007` só verifica que `plugin` e `version` estão presentes; não confirma que os valores declarados correspondam ao plugin realmente em uso.
 - **O veredicto estático de `manifest-peers` não é autoritativo.** Esse verificador compara com um intervalo de peers fixado em código anterior à linha 0.2; o runtime aplica a compatibilidade de peers ao instalar, pelo que o intervalo declarado é o correto (ver «Resolução de problemas»).
 
 ## Compatibilidade
 
 | Superfície | Estado |
 |---|---|
-| Harness | Intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado a aceitar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. **`engines.dsh` é declarado como `>=0.2.1-0 <0.3.0`** e o host aplica-o desde 0.2.1 |
+| Harness | Intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado a aceitar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. **`engines.dsh` é declarado como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`** e o host aplica-o desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sem código nativo, sem rede, sem chamada ao modelo) |
 | Modo de ferramenta | Funciona em `native` e `ptc`; para um diretório completo use `ptc` |

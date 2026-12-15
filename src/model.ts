@@ -9,6 +9,7 @@
 
 import { canonicaliseRow, parseTable, type TableSpec } from './shared/table.ts'
 import { runTableCheck, type TableCheckOptions, type TableInput } from './shared/rows.ts'
+import { parseYaml } from './shared/yaml.ts'
 import type { Ruleset } from './shared/rules.ts'
 
 /** Tool id exposed to the model, and the row id in `cordis.patch.yml`. */
@@ -61,8 +62,61 @@ export const REQUIRE_ANY_OF = [
  * @param target - description of where the material came from.
  * @returns the normalized table, with each row's aliases resolved to field names.
  */
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function asText(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : value === undefined || value === null ? '' : String(value)
+}
+
+/**
+ * Accept a native rule pack (rules[] with nested basis/params) as material too.
+ * The flat ledger remains the canonical input; this only unwraps the nested
+ * shape family packs actually ship, leaving flat materials untouched.
+ */
+function flattenNativeRulePack(source: string): string {
+  const trimmed = source.trim()
+  if (trimmed === '') return source
+  let document: unknown
+  try {
+    document = trimmed.startsWith('{') || trimmed.startsWith('[') ? JSON.parse(trimmed) : parseYaml(trimmed)
+  } catch {
+    return source
+  }
+  if (!isRecord(document) || !Array.isArray(document.rules)) return source
+  const rawRules = document.rules.filter(isRecord)
+  if (rawRules.length === 0) return source
+  if (!rawRules.some((rule) => isRecord(rule.basis) || isRecord(rule.params))) return source
+  const rows = rawRules.map((rule) => {
+    const basis = isRecord(rule.basis) ? rule.basis : {}
+    const params = isRecord(rule.params) ? rule.params : {}
+    const check = isRecord(params.check) ? params.check : {}
+    const kind = typeof check.kind === 'string' ? check.kind : typeof params.kind === 'string' ? params.kind : ''
+    return {
+      规则编号: asText(rule.id),
+      规则标题: asText(rule.title),
+      定级: asText(rule.severity),
+      依据类型: asText(basis.kind),
+      依据文件: asText(basis.document),
+      条款号: asText(basis.clause),
+      摘录: asText(basis.excerpt),
+      来源: asText(basis.source),
+      检查类型: kind,
+      参数: JSON.stringify(check),
+      备注: asText(rule.note),
+    }
+  })
+  return JSON.stringify({
+    packName: asText(document.packName ?? document.name),
+    plugin: asText(document.plugin),
+    version: asText(document.version),
+    rows,
+  })
+}
+
 export function parseMaterial(source: string, target: string): TableInput {
-  const table = parseTable(source, target, {
+  const table = parseTable(flattenNativeRulePack(source), target, {
     ...SPEC,
     ...(REQUIRE_ANY_OF === undefined ? {} : { requireAnyOf: REQUIRE_ANY_OF }),
   })

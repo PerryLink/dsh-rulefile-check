@@ -41,7 +41,7 @@ rules:
       clause: 不属于标准条款（本条为规则库形式核对）
       excerpt: 该条文本次未取得：核查未获得该文件的逐字原文，本规则库不伪造引文。
       kind: derived-from-principle
-      source: https://github.com/ （本条依据是本插件家族的自定纪律，其载体即本仓库自身；此为主机首页）
+      source: https://github.com/
     params:
         check:
           kind: unique
@@ -61,7 +61,7 @@ rules:
       clause: 不属于标准条款（本条为规则库形式核对）
       excerpt: 该条文本次未取得：核查未获得该文件的逐字原文，本规则库不伪造引文。
       kind: derived-from-principle
-      source: https://github.com/ （本条依据是本插件家族的自定纪律，其载体即本仓库自身；此为主机首页）
+      source: https://github.com/
     params:
         check:
           kind: presenceAny
@@ -81,7 +81,7 @@ rules:
       clause: 不属于标准条款（本条为规则库形式核对）
       excerpt: 该条文本次未取得：核查未获得该文件的逐字原文，本规则库不伪造引文。
       kind: derived-from-principle
-      source: https://github.com/ （本条依据是本插件家族的自定纪律，其载体即本仓库自身；此为主机首页）
+      source: https://github.com/
     params:
         check:
           kind: minLength
@@ -104,7 +104,7 @@ rules:
       clause: 不属于标准条款（本条为规则库形式核对）
       excerpt: 该条文本次未取得：核查未获得该文件的逐字原文，本规则库不伪造引文。
       kind: derived-from-principle
-      source: https://github.com/ （本条依据是本插件家族的自定纪律，其载体即本仓库自身；此为主机首页）
+      source: https://github.com/
     params:
         check:
           kind: pattern
@@ -126,7 +126,7 @@ rules:
       clause: 不属于标准条款（本条为规则库形式核对）
       excerpt: 该条文本次未取得：核查未获得该文件的逐字原文，本规则库不伪造引文。
       kind: derived-from-principle
-      source: https://github.com/ （本条依据是本插件家族的自定纪律，其载体即本仓库自身；此为主机首页）
+      source: https://github.com/
     params:
         check:
           kind: conditionalPresence
@@ -151,7 +151,7 @@ rules:
       clause: 不属于标准条款（本条为规则库形式核对）
       excerpt: 该条文本次未取得：核查未获得该文件的逐字原文，本规则库不伪造引文。
       kind: derived-from-principle
-      source: https://github.com/ （本条依据是本插件家族的自定纪律，其载体即本仓库自身；此为主机首页）
+      source: https://github.com/
     params:
         check:
           kind: enum
@@ -167,7 +167,7 @@ rules:
       [presence, presenceAny, enum, pattern, date, number, unique, ...]。
 
   - id: RF-007
-    title: 规则库应声明名称、适用插件与版本
+    title: 规则库应声明适用插件与版本
     severity: warn
     basis:
       document: 本插件家族的规则库契约（自定纪律，非国家标准）
@@ -175,14 +175,15 @@ rules:
       clause: 不属于标准条款（本条为规则库形式核对）
       excerpt: 该条文本次未取得：核查未获得该文件的逐字原文，本规则库不伪造引文。
       kind: derived-from-principle
-      source: https://github.com/ （本条依据是本插件家族的自定纪律，其载体即本仓库自身；此为主机首页）
+      source: https://github.com/
     params:
         check:
           kind: headerPresence
-          fields: ["packName","plugin","version"]
+          fields: ["plugin","version"]
     note: >-
-      规则库若不写明名称、适用插件与版本，替换规则库时就无法确认它属于哪个插件、是哪一版。
-      **本条依据是本插件家族的规则库契约**（dsh.bundle 与 ruleset.plugin 都依赖这三项），故封顶 warn。
-      配置项 packName 对应规则库名称，plugin 对应适用插件名，version 对应规则库版本。
+      规则库若不写明适用插件与版本，替换规则库时就无法确认它属于哪个插件、是哪一版。
+      **本条依据是本插件家族的规则库契约**（ruleset 的 plugin 与 version 字段），故封顶 warn。
+      配置项 plugin 对应适用插件名，version 对应规则库版本。
+      规则库名称（packName）在部分台账中可能不存在，故不作为必填项。
 
 disabled: []

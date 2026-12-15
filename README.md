@@ -17,7 +17,7 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-rulefile-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-rulefile-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-rulefile-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-rulefile-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -128,7 +128,7 @@ dsh plugin --profile <name> add dsh-rulefile-check
 | `RF-004` | 来源写成 http(s) 链接 | warn | 本插件家族引用纪律 |
 | `RF-005` | 依据类型为推论或配置时带定级 | warn | 本插件家族引用纪律 |
 | `RF-006` | 检查类型为引擎所支持（出厂空清单，默认不执行） | warn | 引擎契约 |
-| `RF-007` | 库头声明名称、适用插件与版本 | warn | 规则库契约 |
+| `RF-007` | 库头声明适用插件与版本 | warn | 规则库契约 |
 
 ### 示例
 
@@ -168,7 +168,7 @@ dsh plugin --profile <name> add dsh-rulefile-check
 | 摘录写的是一句对条款的描述，不是逐字引文。 | `RF-003` 要求摘录存在且不少于八个字符。长度只是必要条件、不是充分条件：写满二十字的描述照样不是引文，本条分不出来——它不拿摘录去和条款原文比对。 |
 | 来源栏写的是「某某网站」，不是链接。 | `RF-004` 会报出，因为来源栏必须写成 http(s) 链接的样子。它只核对形式：不访问该链接、不告诉你链接能不能打开、也不告诉你该页面是否真含所引条款。 |
 | 一条由原则推论的规则，定级填成了 `error`。 | `RF-005` 核对的是依据类型为 `derived-from-principle` 或 `institutional-configuration` 的规则到底有没有填定级。定级是否真的没超过上限由加载器强制——它会直接拒绝这样的规则库并抛 `strongest permitted severity`；本条只覆盖字段齐备，不能代替加载器判断。 |
-| 规则库里写了一个引擎不认识的 `check.kind`——库头又有没有声明 `packName` 与 `version`？ | `RF-006` 会报出不认识的 `check.kind`，因为这样的规则会静默不执行。它核对的支持取值清单出厂为空，因为有哪些 kind 取决于引擎版本，所以未配置时该条进 `skipped`，而不是通过；它只拿你提供的清单比对。`RF-007` 一并核对库头的 `packName`、`plugin` 与 `version`，因为没有它们，替换规则库时就无法确认它属于哪个插件、是哪一版。两条都不核对填的值是否与实际使用的插件相符。 |
+| 规则库里写了一个引擎不认识的 `check.kind`——库头又有没有声明 `plugin` 与 `version`？ | `RF-006` 会报出不认识的 `check.kind`，因为这样的规则会静默不执行。它核对的支持取值清单出厂为空，因为有哪些 kind 取决于引擎版本，所以未配置时该条进 `skipped`，而不是通过；它只拿你提供的清单比对。`RF-007` 一并核对库头的 `plugin` 与 `version`，因为没有它们，替换规则库时就无法确认它属于哪个插件、是哪一版。两条都不核对填的值是否与实际使用的插件相符。 |
 
 ## 配置
 
@@ -279,14 +279,14 @@ rows:
 > 有两条规则值得说明。`RF-003` 的八个字符下限，是加载期强制在台账一侧的呼应——但**长度是必要条件，不是充分条件**：二十个字符的*描述*仍然不是引文，本插件分不出两者的差别。而 `RF-005` 只能确认严重级字段存在：严重级是否真的未超过上限由加载器强制执行，它会以 `strongest permitted severity` 直接拒绝违规的规则库。`RF-006` 的 kind 取值清单出厂为**空**，因为引擎支持哪些 kind 取决于引擎版本——若把本家族自己的清单硬编码进去，就意味着引擎每新增一种 kind 都要改这个插件。
 
 - **一次只看一份规则库。** `RF-001` 只在单份库内比较编号：不把两份库互相对比，也不去任何登记库查询。
-- **规则库归属只核对字段。** `RF-007` 只核对 `packName`、`plugin`、`version` 三个字段是否存在，不核对填的值是否与实际使用的插件相符。
+- **规则库归属只核对字段。** `RF-007` 只核对 `plugin`、`version` 两个字段是否存在，不核对填的值是否与实际使用的插件相符。
 - **`manifest-peers` 的静态检查结论不作数。** 那份静态检查器比对的是一份早于 0.2 世代的硬编码 peer 范围；安装期的 peer 校验以运行时为准，声明的范围才是正确的（见「故障排查」）。
 
 ## 兼容性
 
 | 项目 | 状态 |
 |---|---|
-| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。**已声明 `engines.dsh`**：0.2.1 起由宿主单独裁决，范围为 `>=0.2.1-0 <0.3.0` |
+| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。**已声明 `engines.dsh`**：0.2.1 起由宿主单独裁决，范围为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 工具模式 | `native` / `ptc` 均可；批量校验整个目录时建议 `ptc`，schema 成本只付一次 |
