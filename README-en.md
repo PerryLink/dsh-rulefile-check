@@ -6,7 +6,7 @@
 
 # dsh-rulefile-check
 
-Current version `0.2.19`.
+Current version `0.2.20`.
 
 **Check a rule pack line by line — unique rule ids, complete basis fields, real excerpt length, link-shaped sources and severity ceilings — and get back what is inconsistent, where, and what to fix.**
 
