@@ -6,13 +6,13 @@
 
 # dsh-rulefile-check
 
-Versão atual `0.2.20`.
+Versão atual `0.2.21`.
 
 **Verifica linha a linha um ficheiro de regras —ids únicos, campos de fundamento completos, extratos com comprimento real, fontes com forma de ligação e tetos de severidade— e devolve o que está inconsistente, onde e como corrigir.**
 
 Um verificador DeepSeek Harness para mantenedores de ficheiros de regras: aplica a disciplina de citações e os tetos de severidade que esta família de plugins se impõe, enumera apenas as diferenças formais que um ficheiro de regras pode sustentar mecanicamente, e não decide conformidade, não atribui responsabilidade nem altera o original.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
