@@ -6,7 +6,7 @@
 
 # dsh-rulefile-check
 
-Versão atual `0.2.21`.
+Versão atual `0.2.22`.
 
 **Verifica linha a linha um ficheiro de regras —ids únicos, campos de fundamento completos, extratos com comprimento real, fontes com forma de ligação e tetos de severidade— e devolve o que está inconsistente, onde e como corrigir.**
 
