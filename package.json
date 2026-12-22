@@ -1,7 +1,7 @@
 {
   "name": "dsh-rulefile-check",
   "version": "0.2.23",
-  "description": "规则库文件自检核对（按条款引用纪律与效力上限核对规则库自身合规，仅提示差异，不作出定性结论）",
+  "description": "DeepSeek Harness 规则库文件离线自检插件，核查规则编号唯一性、依据字段、摘录长度、来源链接、定级上限与库头声明",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,6 +26,7 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/quickstart.png",
     "docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png",
     "samples",
@@ -63,10 +64,12 @@
   },
   "keywords": [
     "deepseek-harness",
-    "dsh",
     "dsh-plugin",
     "cordis",
-    "rulefile"
+    "rulefile",
+    "citation-check",
+    "yaml-linter",
+    "offline"
   ],
   "author": {
     "name": "PerryLink"
