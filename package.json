@@ -1,6 +1,6 @@
 {
   "name": "dsh-rulefile-check",
-  "version": "0.2.23",
+  "version": "0.2.24",
   "description": "DeepSeek Harness 规则库文件离线自检插件，核查规则编号唯一性、依据字段、摘录长度、来源链接、定级上限与库头声明",
   "type": "module",
   "main": "lib/index.mjs",
