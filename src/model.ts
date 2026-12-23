@@ -29,6 +29,10 @@ const COLUMNS = {
   params: ['参数', 'params', '检查参数'],
   disabled: ['是否停用', '停用', 'disabled'],
   note: ['备注', '说明', 'note', 'remark'],
+  copyrightTier: ['版权分层', 'copyrightTier', 'basis.copyrightTier'],
+  exceptionLogicType: ['例外条件类型', 'exceptionLogicType'],
+  lastVerifiedAt: ['最近核验日期', 'lastVerifiedAt'],
+  reviewCycleDays: ['复核周期', 'reviewCycleDays'],
 } as const
 
 /** How the material declares its table. */
@@ -105,6 +109,10 @@ function flattenNativeRulePack(source: string): string {
       检查类型: kind,
       参数: JSON.stringify(check),
       备注: asText(rule.note),
+      版权分层: asText(basis.copyrightTier),
+      例外条件类型: rule.exceptionLogic === undefined ? 'none' : rule.exceptionLogic === null ? 'null' : typeof rule.exceptionLogic,
+      最近核验日期: asText(basis.lastVerifiedAt),
+      复核周期: asText(basis.reviewCycleDays),
     }
   })
   return JSON.stringify({
