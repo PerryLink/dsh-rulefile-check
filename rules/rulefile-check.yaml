@@ -186,4 +186,61 @@ rules:
       配置项 plugin 对应适用插件名，version 对应规则库版本。
       规则库名称（packName）在部分台账中可能不存在，故不作为必填项。
 
+  - id: RF-008
+    title: 规则包版权分层应与摘录/摘要匹配且禁止包含可执行脚本
+    severity: warn
+    basis:
+      document: 本插件家族的规则包版权与纯数据纪律（rulepack-spec v0.1，自定纪律，非国家标准）
+      number: 无编号（本规则库自定）
+      clause: rulepack-spec v0.1 §2.2
+      excerpt: 该条文本次未取得：核查未获得该文件的逐字原文，本规则库不伪造引文。
+      kind: derived-from-principle
+      source: https://github.com/
+    params:
+      check:
+        kind: enum
+        field: copyrightTier
+        values: ["public_domain", "metadata_only"]
+    note: >-
+      推荐性国标（GB/T）、行业标准（DA/T）与国际标准应标为 metadata_only，仅存条款锚点与作者自写摘要（paraphrase），
+      严禁打包分发标准原文；同时规则包目录内不得包含任何 .js/.mjs/.ts/.py/.sh/.ps1 可执行文件（executable: false）。
+
+  - id: RF-009
+    title: 规则例外条件应采用结构化对象而非字符串表达式
+    severity: warn
+    basis:
+      document: 本插件家族的零代码安全纪律（rulepack-spec v0.1，自定纪律，非国家标准）
+      number: 无编号（本规则库自定）
+      clause: rulepack-spec v0.1 §2.3
+      excerpt: 该条文本次未取得：核查未获得该文件的逐字原文，本规则库不伪造引文。
+      kind: derived-from-principle
+      source: https://github.com/
+    params:
+      check:
+        kind: enum
+        field: exceptionLogicType
+        values: ["object", "null", "none"]
+    note: >-
+      exceptionLogic 只允许使用结构化条件对象（paramEq / paramIn / allOf / anyOf / not），
+      严禁写入待求值的字符串表达式，确保规则包严格保持 executable: false。
+
+  - id: RF-010
+    title: 非文本能力依赖与条款来源效期应显式声明
+    severity: warn
+    basis:
+      document: 本插件家族的诚实降级与效期纪律（rulepack-spec v0.1，自定纪律，非国家标准）
+      number: 无编号（本规则库自定）
+      clause: rulepack-spec v0.1 §2.3
+      excerpt: 该条文本次未取得：核查未获得该文件的逐字原文，本规则库不伪造引文。
+      kind: derived-from-principle
+      source: https://github.com/
+    params:
+      check:
+        kind: presenceAny
+        fields: ["lastVerifiedAt", "reviewCycleDays"]
+        fix: 为 sources 中的每条来源补齐 lastVerifiedAt 与 reviewCycleDays，非文本核验须声明 requiredCapabilities
+    note: >-
+      当规则需要 OFD/PDF 解析、电子签章验签或杀毒扫描等非文本能力时，必须在 requiredCapabilities 显式声明，
+      宿主不支持时诚实输出 SKIPPED_UNSUPPORTED；同时来源台账须携带条目级复核周期以触发过期预警。
+
 disabled: []
