@@ -1,0 +1,21 @@
+{
+  "ruleId": "RF-010",
+  "pairs": [
+    {
+      "name": "expected-state",
+      "material": "RF-010-compliant.json",
+      "expect": {
+        "ruleId": "RF-010",
+        "count": 0
+      }
+    },
+    {
+      "name": "difference-present",
+      "material": "RF-010-unsafe.json",
+      "expect": {
+        "ruleId": "RF-010",
+        "count": 1
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -14,11 +14,11 @@ DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 纯离线本�
 
 ## 简介
 
-`dsh-rulefile-check` 是面向 PerryLink 核对类插件作者与规则维护者的 DeepSeek Harness 规则库自检插件。它读取一份 JSON 或 YAML 格式的规则库文件，套用随包的 7 条自检规则（`RF-001` 至 `RF-007`），核对规则编号唯一性、依据字段完整性、条款摘录最小长度、来源链接格式、定级声明、引擎支持清单与库头元数据，输出 Markdown 差异清单与结构化结果，便于在提交前发现规则库格式与引用纪律疏漏。
+`dsh-rulefile-check` 是面向 PerryLink 核对类插件作者与规则维护者的 DeepSeek Harness 规则库自检插件。它读取一份 JSON 或 YAML 格式的规则库文件，套用随包的 10 条自检规则（`RF-001` 至 `RF-010`），核对规则编号唯一性、依据字段完整性、条款摘录最小长度、来源链接格式、定级声明、引擎支持清单与库头元数据，输出 Markdown 差异清单与结构化结果，便于在提交前发现规则库格式与引用纪律疏漏。
 
 ![dsh-rulefile-check 工具结果卡片](docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png)
 
-> **核对边界声明**：本插件核对的是 PerryLink 插件家族自定的条款引用纪律、引擎契约与规则库契约，而非国家标准或法律法规。所有 7 条规则仅做形式检查且严重级封顶 `warn`（无 `error`）：无法判断 `excerpt` 是否为真实逐字引文或是否与规则逻辑贴切，也不联网验证 `source` 链接可达性。`RF-005` 仅核对 `derived-from-principle` / `institutional-configuration` 规则是否填写定级字段，真正的严重级上限拦截由加载器 `shared/ruleset.ts` 在加载期抛出 `strongest permitted severity` 执行。
+> **核对边界声明**：本插件核对的是 PerryLink 插件家族自定的条款引用纪律、引擎契约与规则库契约，而非国家标准或法律法规。所有 10 条规则仅做形式检查且严重级封顶 `warn`（无 `error`）：无法判断 `excerpt` 是否为真实逐字引文或是否与规则逻辑贴切，也不联网验证 `source` 链接可达性。`RF-005` 仅核对 `derived-from-principle` / `institutional-configuration` 规则是否填写定级字段，真正的严重级上限拦截由加载器 `shared/ruleset.ts` 在加载期抛出 `strongest permitted severity` 执行。
 
 ## 快速上手
 
@@ -44,7 +44,7 @@ DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 纯离线本�
    node samples/quickstart/run.mjs --check
    ```
 
-   自带样例（`samples/quickstart/input/RF-001-unsafe.json`）会返回 `rulefile_check: 1 issue(s) — error 0, warn 1, info 0` 与 `skipped: 1`。
+   自带样例（`samples/quickstart/input/RF-001-unsafe.json`）会返回 `rulefile_check: 1 issue(s) — error 0, warn 1, info 0` 与 `skipped: 4`。
 
 ![dsh-rulefile-check 快速样例运行结果](docs/assets/quickstart.png)
 
@@ -55,7 +55,7 @@ DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 纯离线本�
 - **引用纪律形式核对**：检查规则编号 `ruleId` 在单份库内唯一（`RF-001`）、两个依据字段至少填写一项（`RF-002`）、条款摘录 `excerpt` 长度不少于 8 个字符（`RF-003`），以及 `source` 符合 `^https?://[^\s]+$` 格式（`RF-004`）。
 - **定级与契约核对**：核对 `derived-from-principle` / `institutional-configuration` 规则是否显式填写定级字段（`RF-005`）、`check.kind` 是否落在引擎支持清单 `values` 内（`RF-006`，出厂留空默认记入 `skipped`），以及库头是否声明 `plugin` 与 `version`（`RF-007`）。
 - **显式未执行报告**：未配置引擎支持清单或规则被停用时，明确列于 `skipped` 并说明原因，不静默通过。
-- **规则与代码分离**：全部 7 条规则位于 `rules/rulefile-check.yaml`，可随插件家族规范演进独立维护。
+- **规则与代码分离**：全部 10 条规则位于 `rules/rulefile-check.yaml`，可随插件家族规范演进独立维护。
 
 ## 工作原理
 
@@ -84,19 +84,19 @@ DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 纯离线本�
         skipNotes: 当前仅核对引用纪律与库头元数据
 ```
 
-完整的配置参数、输入字段说明与 7 条规则明细见 [docs/configuration.md](docs/configuration.md)。
+完整的配置参数、输入字段说明与 10 条规则明细见 [docs/configuration.md](docs/configuration.md)。
 
 ## 安全边界、权限与已知限制
 
 - **纯离线只读**：`network: false`、`writes: []`、`external: []`，不联网探测 `source` URL，不修改被检规则文件。
 - **仅做形式检查**：无法判定 `excerpt` 是否与官方原文逐字一致，也不能判断规则逻辑是否合理；逐字引文校验需配合各仓库的 `check:citations` 门禁。
-- **非强制拦截器**：全部 7 条规则封顶 `warn`；严重级超限的硬拦截由共享加载器 `shared/ruleset.ts` 在加载期完成。
+- **非强制拦截器**：全部 10 条规则封顶 `warn`；严重级超限的硬拦截由共享加载器 `shared/ruleset.ts` 在加载期完成。
 
 ## 兼容性
 
 | 项目 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 包管理器 | `pnpm@11.7.0` |
 | 运行环境 | 全平台纯 ESM，无原生依赖 |
@@ -114,8 +114,8 @@ DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 纯离线本�
 **为什么 `RF-005` 不会直接报 `error` 拦截严重级超限？**
 `RF-005` 只核对规则中是否填写了定级字段；真正的严重级上限强制拦截由共享加载器 `shared/ruleset.ts` 在加载期抛出 `strongest permitted severity` 执行。
 
-**为什么自带样例会显示 `skipped: 1`？**
-因为 `RF-006` 的引擎 `check.kind` 清单出厂默认留空，未配置时该条规则会自动记入 `skipped`。
+**为什么自带样例会显示 `skipped: 4`？**
+因为 `RF-006` 的引擎 `check.kind` 清单出厂默认留空，未配置时该条规则会自动记入 `skipped`；样例材料没有 `copyrightTier` / `exceptionLogicType` / `lastVerifiedAt` 或 `reviewCycleDays` 列，因此 `RF-008` 至 `RF-010` 也按「不适用」记入 `skipped`。
 
 ## 生态与互操作
 

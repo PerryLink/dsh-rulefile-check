@@ -5,7 +5,7 @@
 [中文](README.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Offline read-only local plugin
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline read-only local plugin
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -14,11 +14,11 @@ DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Offline read-
 
 ## Overview
 
-`dsh-rulefile-check` is a DeepSeek Harness self-check plugin for PerryLink checker authors and ruleset maintainers. It reads a JSON or YAML ruleset file, applies 7 bundled lint rules (`RF-001` through `RF-007`), and verifies rule ID uniqueness, basis field presence, minimum excerpt length, source URL syntax, severity-basis classification, supported engine kinds, and ruleset header metadata.
+`dsh-rulefile-check` is a DeepSeek Harness self-check plugin for PerryLink checker authors and ruleset maintainers. It reads a JSON or YAML ruleset file, applies 10 bundled lint rules (`RF-001` through `RF-010`), and verifies rule ID uniqueness, basis field presence, minimum excerpt length, source URL syntax, severity-basis classification, supported engine kinds, and ruleset header metadata.
 
 ![dsh-rulefile-check tool result card](docs/assets/dsh-rulefile-check-tool-card-2026-12-13.png)
 
-> **Scope & Boundary Notice**: This plugin enforces the PerryLink plugin family's internal citation discipline, engine contract, and ruleset contract—not national standards or statutory laws. All 7 rules perform structural/syntax checks only and cap at `warn` (no `error` rules): they cannot verify whether an `excerpt` is truly verbatim or logically matches the rule, and `RF-004` does not make network requests to test `source` reachability. `RF-005` only checks that a severity-basis field is populated; hard enforcement of severity ceilings (`strongest permitted severity`) is performed at load time by `shared/ruleset.ts`.
+> **Scope & Boundary Notice**: This plugin enforces the PerryLink plugin family's internal citation discipline, engine contract, and ruleset contract—not national standards or statutory laws. All 10 rules perform structural/syntax checks only and cap at `warn` (no `error` rules): they cannot verify whether an `excerpt` is truly verbatim or logically matches the rule, and `RF-004` does not make network requests to test `source` reachability. `RF-005` only checks that a severity-basis field is populated; hard enforcement of severity ceilings (`strongest permitted severity`) is performed at load time by `shared/ruleset.ts`.
 
 ## Quick Start
 
@@ -44,7 +44,7 @@ DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Offline read-
    node samples/quickstart/run.mjs --check
    ```
 
-   Running the sample (`samples/quickstart/input/RF-001-unsafe.json`) outputs `rulefile_check: 1 issue(s) — error 0, warn 1, info 0` and `skipped: 1`.
+   Running the sample (`samples/quickstart/input/RF-001-unsafe.json`) outputs `rulefile_check: 1 issue(s) — error 0, warn 1, info 0` and `skipped: 4`.
 
 ![dsh-rulefile-check quickstart output](docs/assets/quickstart.png)
 
@@ -55,13 +55,13 @@ To uninstall: `dsh plugin --profile <name> remove dsh-rulefile-check`.
 - **Citation discipline checks**: Verifies unique `ruleId` values within a ruleset (`RF-001`), presence of at least one basis field (`RF-002`), minimum `excerpt` length of 8 characters (`RF-003`), and `^https?://[^\s]+$` URL format for `source` (`RF-004`).
 - **Contract & header checks**: Verifies classification fields on `derived-from-principle` / `institutional-configuration` rules (`RF-005`), checks `check.kind` against configured engine kinds (`RF-006`, empty by default and reported in `skipped`), and requires `plugin` and `version` in the ruleset header (`RF-007`).
 - **Explicit skip reporting**: Unconfigured engine allowlists or disabled rules are listed in `skipped` with explicit reasons instead of passing silently.
-- **Data-driven ruleset**: All 7 rules live in `rules/rulefile-check.yaml` and can evolve independently of TypeScript code.
+- **Data-driven ruleset**: All 10 rules live in `rules/rulefile-check.yaml` and can evolve independently of TypeScript code.
 
 ## How It Works
 
 ![dsh-rulefile-check flow diagram](docs/assets/dsh-rulefile-check-flow-v5-light.svg)
 
-`rulefile_check` parses the target JSON or YAML ruleset in memory, evaluates `RF-001` through `RF-007` from `rules/rulefile-check.yaml`, and returns a Markdown report plus structured `reportJson` without modifying the inspected ruleset file.
+`rulefile_check` parses the target JSON or YAML ruleset in memory, evaluates `RF-001` through `RF-010` from `rules/rulefile-check.yaml`, and returns a Markdown report plus structured `reportJson` without modifying the inspected ruleset file.
 
 ## Commands, Tools & UI
 
@@ -84,19 +84,19 @@ Works out of the box with 5 optional keys in `cordis.yml` (`rulesFile`, `disable
         skipNotes: Checking citation discipline and header metadata only
 ```
 
-See [docs/configuration.md](docs/configuration.md) for full configuration keys, input fields, and all 7 rules.
+See [docs/configuration.md](docs/configuration.md) for full configuration keys, input fields, and all 10 rules.
 
 ## Security Boundaries, Permissions & Known Limitations
 
 - **Offline & read-only**: Declares `network: false`, `writes: []`, `external: []`; never fetches `source` URLs over the network or modifies inspected rulesets.
 - **Form checks only**: Cannot determine whether an `excerpt` matches authoritative source text verbatim; pair with each repository's `check:citations` gate for verbatim verification.
-- **Advisory severity**: All 7 rules cap at `warn`; load-time severity ceiling enforcement is handled by `shared/ruleset.ts`.
+- **Advisory severity**: All 10 rules cap at `warn`; load-time severity ceiling enforcement is handled by `shared/ruleset.ts`.
 
 ## Compatibility
 
 | Item | Requirement |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Package manager | `pnpm@11.7.0` |
 | Runtime | Cross-platform pure ESM, zero native bindings |
@@ -114,8 +114,8 @@ No. `RF-004` runs an offline regex check (`^https?://[^\s]+$`) to verify URL syn
 **Why doesn't `RF-005` emit an `error` when a rule exceeds its severity ceiling?**
 `RF-005` only verifies that the classification field is present. Load-time enforcement (`strongest permitted severity`) is executed by `shared/ruleset.ts`.
 
-**Why does the quickstart sample show `skipped: 1`?**
-`RF-006` ships with an empty engine `check.kind` allowlist by default and explicitly reports itself in `skipped` until configured.
+**Why does the quickstart sample show `skipped: 4`?**
+`RF-006` ships with an empty engine `check.kind` allowlist by default and explicitly reports itself in `skipped` until configured; the sample material carries no `copyrightTier` / `exceptionLogicType` / `lastVerifiedAt` or `reviewCycleDays` column, so `RF-008` through `RF-010` also report themselves as not applicable in `skipped`.
 
 ## Ecosystem & Interoperability
 

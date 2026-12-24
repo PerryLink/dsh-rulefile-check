@@ -25,7 +25,7 @@
 
 ## 内置规则清单
 
-> 本插件核对的是 PerryLink DSH 插件家族自定的条款引用纪律、引擎契约与规则库契约，而非国家标准或法律法规；全部 7 条规则均属形式核查，默认级别封顶为 `warn`。`RF-005` 仅核查定级字段是否存在，定级是否超过效力上限由加载器（`shared/ruleset.ts`）强制拦截。
+> 本插件核对的是 PerryLink DSH 插件家族自定的条款引用纪律、引擎契约与规则库契约，而非国家标准或法律法规；全部 10 条规则均属形式核查，默认级别封顶为 `warn`。`RF-005` 仅核查定级字段是否存在，定级是否超过效力上限由加载器（`shared/ruleset.ts`）强制拦截。
 
 | 规则编号 | 默认级别 | 依据类型 | 检查内容 | 关键参数与默认行为 |
 |---|---|---|---|---|
@@ -36,6 +36,9 @@
 | `RF-005` | `warn` | 家族引用纪律 | 依据类型为 `derived-from-principle` 或 `institutional-configuration` 的规则须填写定级 | 效力上限拦截由加载器执行 |
 | `RF-006` | `warn` | 引擎契约 | 检查类型（`check.kind`）落在引擎支持的类型清单内 | `values: []`（出厂留空，默认 `skipped`） |
 | `RF-007` | `warn` | 规则库契约 | 库头声明适用插件（`plugin`）与版本号（`version`） | 仅核对字段存在 |
+| `RF-008` | `warn` | 规则库契约 | 版权分层（`copyrightTier`）限于 `public_domain` / `metadata_only` | `enum`；缺列时记入 `skipped` |
+| `RF-009` | `warn` | 引擎契约 | 例外条件类型（`exceptionLogicType`）为结构化对象（`object` / `null` / `none`） | `enum`；缺列时记入 `skipped` |
+| `RF-010` | `warn` | 诚实降级 | 每条规则的 `lastVerifiedAt` 与 `reviewCycleDays` 至少填写一项 | `presenceAny`；缺列时记入 `skipped` |
 
 ## 自定义规则示例
 
