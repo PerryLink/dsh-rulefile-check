@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Rule file self-check",
-    "description": "Check a rule pack line by line — unique rule ids, complete basis fields, real excerpt length, link-shaped sources and severity ceilings — and get back what is inconsistent, where, and what to fix."
+    "description": "Check a rule pack line by line — unique rule ids, complete basis fields, real excerpt length, link-shaped sources and severity ceilings — and get back what is inconsistent, where, and what to fix.",
+    "detail": "docs/MARKET-en.md"
   }
 }
